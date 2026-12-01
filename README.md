@@ -1,7 +1,8 @@
 # Tiendita de Don Chuy
 
 CRUD básico de una tiendita de abarrotes en Python (solo biblioteca estándar + SQLite): productos, ventas,
-fiado, usuarios y corte de caja, con una API HTTP mínima.
+fiado, clientes, usuarios y corte de caja. Tiene interfaz web (páginas HTML armadas en Python, sin JavaScript)
+y una API JSON.
 
 > Repositorio de práctica para el analizador **IA voy**. Tiene a propósito fallas de seguridad, pocas pruebas
 > y código que no cumple todas las reglas de negocio de `docs/Requerimientos.md`. **No usar en producción.**
@@ -9,7 +10,7 @@ fiado, usuarios y corte de caja, con una API HTTP mínima.
 ## Correr
 
 ```bash
-python -m tiendita.servidor        # API en el puerto 8000
+python -m tiendita.servidor        # abre http://127.0.0.1:8000 (usuario admin / tiendita123)
 pip install -r requirements.txt
 pytest
 ```
@@ -22,5 +23,7 @@ pytest
 | `tiendita/ventas.py` | Total con descuentos, registro de venta, fiado y corte de caja |
 | `tiendita/usuarios.py` | Usuarios, inicio de sesión y tokens |
 | `tiendita/respaldo.py` | Respaldo y restauración de la base |
-| `tiendita/servidor.py` | API HTTP (`/productos`, `/ventas`, `/login`, `/corte/<fecha>`) |
+| `tiendita/clientes.py` | Clientes, deuda de fiado y abonos |
+| `tiendita/web.py` | Páginas de la interfaz: Productos, Vender, Clientes, Corte de caja y Entrar |
+| `tiendita/servidor.py` | Servidor: rutas de la interfaz (`/`, `/vender`, `/clientes`, `/corte`, `/login`) y API JSON (`/productos`, `/ventas`, `/buscar`, `/corte/<fecha>`) |
 | `docs/Requerimientos.md` | Reglas de negocio en lenguaje natural |
