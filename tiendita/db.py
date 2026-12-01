@@ -6,7 +6,8 @@ from tiendita import config
 
 
 def conectar(ruta=None):
-    con = sqlite3.connect(ruta or config.DB_PATH)
+    # Una sola conexión la comparten los hilos de Flask
+    con = sqlite3.connect(ruta or config.DB_PATH, check_same_thread=False)
     con.row_factory = sqlite3.Row
     return con
 
