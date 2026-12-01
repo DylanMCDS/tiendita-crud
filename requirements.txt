@@ -1,0 +1,2 @@
+# Solo biblioteca estándar en la app; pytest para las pruebas
+pytest
